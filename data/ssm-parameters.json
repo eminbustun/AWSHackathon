@@ -1,0 +1,18 @@
+[
+    [
+        "/app/workshop/health-companion/data-source-id",
+        "RNCPSX3EDV"
+    ],
+    [
+        "/app/workshop/health-companion/knowledge-base-id",
+        "DPUVGN9HCD"
+    ],
+    [
+        "/app/workshop/health-companion/patients-table",
+        "workshop-health-patients"
+    ],
+    [
+        "/app/workshop/health-companion/providers-table",
+        "workshop-health-providers"
+    ]
+]

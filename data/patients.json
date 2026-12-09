@@ -1,0 +1,76 @@
+{
+    "Items": [
+        {
+            "history": {
+                "S": "hypertension"
+            },
+            "medications": {
+                "S": "amlodipine"
+            },
+            "allergies": {
+                "S": "none"
+            },
+            "insurance": {
+                "S": "PlanA"
+            },
+            "name": {
+                "S": "Aisha Rahman"
+            },
+            "patient_id": {
+                "S": "PAT-01"
+            },
+            "language": {
+                "S": "ar"
+            }
+        },
+        {
+            "history": {
+                "S": "none"
+            },
+            "medications": {
+                "S": "none"
+            },
+            "allergies": {
+                "S": "none"
+            },
+            "insurance": {
+                "S": "PlanA"
+            },
+            "name": {
+                "S": "Omar Haddad"
+            },
+            "patient_id": {
+                "S": "PAT-03"
+            },
+            "language": {
+                "S": "ar"
+            }
+        },
+        {
+            "history": {
+                "S": "type-2 diabetes"
+            },
+            "medications": {
+                "S": "metformin"
+            },
+            "allergies": {
+                "S": "penicillin"
+            },
+            "insurance": {
+                "S": "PlanB"
+            },
+            "name": {
+                "S": "David Chen"
+            },
+            "patient_id": {
+                "S": "PAT-02"
+            },
+            "language": {
+                "S": "en"
+            }
+        }
+    ],
+    "Count": 3,
+    "ScannedCount": 3,
+    "ConsumedCapacity": null
+}

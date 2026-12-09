@@ -1,0 +1,87 @@
+{
+    "Items": [
+        {
+            "specialty": {
+                "S": "neurology"
+            },
+            "provider_id": {
+                "S": "PRV-01"
+            },
+            "location": {
+                "S": "Central Clinic"
+            },
+            "next_available": {
+                "S": "2026-08-25"
+            },
+            "name": {
+                "S": "Dr. Nadia Farouk"
+            },
+            "insurance": {
+                "S": "PlanA,PlanB"
+            }
+        },
+        {
+            "specialty": {
+                "S": "general"
+            },
+            "provider_id": {
+                "S": "PRV-04"
+            },
+            "location": {
+                "S": "Community Health"
+            },
+            "next_available": {
+                "S": "2026-08-24"
+            },
+            "name": {
+                "S": "Dr. Mark Liu"
+            },
+            "insurance": {
+                "S": "PlanA,PlanB"
+            }
+        },
+        {
+            "specialty": {
+                "S": "ophthalmology"
+            },
+            "provider_id": {
+                "S": "PRV-03"
+            },
+            "location": {
+                "S": "Vision Center"
+            },
+            "next_available": {
+                "S": "2026-08-24"
+            },
+            "name": {
+                "S": "Dr. Salma Idris"
+            },
+            "insurance": {
+                "S": "PlanB"
+            }
+        },
+        {
+            "specialty": {
+                "S": "cardiology"
+            },
+            "provider_id": {
+                "S": "PRV-02"
+            },
+            "location": {
+                "S": "Riverside Medical"
+            },
+            "next_available": {
+                "S": "2026-08-26"
+            },
+            "name": {
+                "S": "Dr. John Reeves"
+            },
+            "insurance": {
+                "S": "PlanA"
+            }
+        }
+    ],
+    "Count": 4,
+    "ScannedCount": 4,
+    "ConsumedCapacity": null
+}
