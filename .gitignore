@@ -221,3 +221,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Kiro MCP tool configuration (may contain credentials)
+.kiro/settings/mcp.json

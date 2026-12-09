@@ -1,0 +1,40 @@
+{
+    "Parameters": [
+        {
+            "Name": "/app/workshop/health-companion/data-source-id",
+            "Type": "String",
+            "Value": "RNCPSX3EDV",
+            "Version": 1,
+            "LastModifiedDate": "2026-12-09T09:42:34.292000+04:00",
+            "ARN": "arn:aws:ssm:us-west-2:939342905879:parameter/app/workshop/health-companion/data-source-id",
+            "DataType": "text"
+        },
+        {
+            "Name": "/app/workshop/health-companion/knowledge-base-id",
+            "Type": "String",
+            "Value": "DPUVGN9HCD",
+            "Version": 1,
+            "LastModifiedDate": "2026-12-09T09:42:34.252000+04:00",
+            "ARN": "arn:aws:ssm:us-west-2:939342905879:parameter/app/workshop/health-companion/knowledge-base-id",
+            "DataType": "text"
+        },
+        {
+            "Name": "/app/workshop/health-companion/patients-table",
+            "Type": "String",
+            "Value": "workshop-health-patients",
+            "Version": 1,
+            "LastModifiedDate": "2026-12-09T09:40:35.508000+04:00",
+            "ARN": "arn:aws:ssm:us-west-2:939342905879:parameter/app/workshop/health-companion/patients-table",
+            "DataType": "text"
+        },
+        {
+            "Name": "/app/workshop/health-companion/providers-table",
+            "Type": "String",
+            "Value": "workshop-health-providers",
+            "Version": 1,
+            "LastModifiedDate": "2026-12-09T09:40:35.640000+04:00",
+            "ARN": "arn:aws:ssm:us-west-2:939342905879:parameter/app/workshop/health-companion/providers-table",
+            "DataType": "text"
+        }
+    ]
+}
