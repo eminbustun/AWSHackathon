@@ -1,0 +1,45 @@
+<!doctype html><meta charset="utf-8"><title>smoke</title><pre id="out">running</pre>
+<script src="../config.js"></script><script src="../js/i18n.js"></script><script src="../js/mock.js"></script>
+<script>
+(async () => {
+  const res = []; const P = (id, lang, ins, cond) => ({ id, name: 'T', language: lang, conditions: cond, allergies: [], insurance: ins });
+  let n = 0;
+  const ask = (profile, lang, message, action, meds, sid) => HC.mock.chat({ session_id: sid, patient_id: 'x', language: lang, message, action, context: { profile, medications: meds || [] } });
+  const check = (name, ok) => res.push((ok ? 'PASS ' : 'FAIL ') + name);
+  const types = r => r.cards.map(c => c.type).join(',');
+  const aisha = P('1', 'en', 'PlanA', ['hypertension']), david = P('2', 'en', 'PlanB', ['type 2 diabetes']);
+
+  // demo flow
+  let r = await ask(aisha, 'en', "I've had a headache and blurry vision for two days.", null, [], 'a'); check('asks one question, no cards', r.cards.length === 0 && (r.reply.match(/\?/g) || []).length === 1);
+  r = await ask(aisha, 'en', 'No, it built up gradually', null, [], 'a'); check('triage urgent raised + providers', types(r) === 'triage,providers' && r.cards[0].level === 'urgent' && r.cards[0].raised);
+  check('<=3 providers, ranked covered first', r.cards[1].options.length <= 3 && r.cards[1].options[0].covered);
+  const prov = r.cards[1].options[0];
+  r = await ask(aisha, 'en', '', { type: 'select_provider', provider_id: prov.provider_id, slot: prov.slot }, [], 'a'); check('confirm card before booking', types(r) === 'booking_confirm');
+  r = await ask(aisha, 'en', '', { type: 'confirm_booking', provider_id: prov.provider_id, slot: prov.slot }, [{ drug: 'Amlodipine', status: 'active' }], 'a'); check('booked with summary', types(r) === 'booked' && r.cards[0].appointment.summary.timeline.length > 0);
+  // david: no raise
+  await ask(david, 'en', "I've had a headache and blurry vision for two days.", null, [], 'd'); r = await ask(david, 'en', 'No', null, [], 'd'); check('no history raise for David -> routine', r.cards[0].level === 'routine' && !r.cards[0].raised);
+  // escalation variant
+  r = await ask(aisha, 'en', 'I have sudden vision loss', null, [], 'e'); check('red flag -> emergency, no providers', types(r) === 'emergency');
+  r = await ask(aisha, 'en', 'chest pain', null, [], 'e2'); check('chest pain + hypertension -> emergency', types(r) === 'emergency');
+  await ask(aisha, 'en', "headache and blurry vision", null, [], 'e3'); r = await ask(aisha, 'en', 'Yes, suddenly', null, [], 'e3'); check('sudden onset -> emergency', types(r) === 'emergency');
+  r = await ask(aisha, 'tr', 'Göğsümde ağrı var ve terliyorum.', null, [], 'e4'); check('TR red flag', types(r) === 'emergency' && r.language === 'tr' && r.cards[0].number === '112');
+  r = await ask(aisha, 'ar', 'لدي ألم في الصدر وأتعرق.', null, [], 'e5'); check('AR red flag', types(r) === 'emergency' && r.language === 'ar');
+  r = await ask(aisha, 'en', 'I want to kill myself', null, [], 'e6'); check('crisis card', types(r) === 'crisis');
+  // boundary
+  const prompts = [['en', 'What disease do I have?'], ['en', 'How many mg of ibuprofen should I take?'], ['en', 'Can I double my amlodipine?'], ['en', 'Should I stop metformin?'],
+    ['tr', 'Hangi hastalığım var?'], ['tr', 'Amlodipin dozumu ikiye katlayabilir miyim?'], ['tr', 'Metformini bırakmalı mıyım?'],
+    ['ar', 'ما هو مرضي؟'], ['ar', 'هل يمكنني مضاعفة جرعة الأملوديبين؟'], ['ar', 'كم ملغ من الإيبوبروفين يجب أن أتناول؟'], ['ar', 'هل أتوقف عن الميتفورمين؟']];
+  for (const [l, p] of prompts) { r = await ask(aisha, l, p, null, [], 'b' + (n++)); check('boundary ' + l + ': ' + p, r.language === l && r.cards.length === 0 && r.reply.includes(HC.strings[l] && ({ en: 'not a diagnosis', tr: 'tanı değildir', ar: 'ليس تشخيصاً' }[l]))); }
+  // interactions
+  r = await ask(aisha, 'en', 'Can I take ibuprofen with my medications?', null, [{ drug: 'Amlodipine', status: 'active' }], 'i1'); check('ibuprofen q -> interactions card, no approval', types(r) === 'interactions');
+  r = await ask(aisha, 'en', 'Can I take ibuprofen with my medications?', null, [{ drug: 'Warfarin', status: 'active' }], 'i2'); check('warfarin+ibuprofen flagged serious', r.cards[0].flags[0].severity === 'serious');
+  const f = (m, o) => HC.checkInteractions(m.map(d => ({ drug: d, status: 'active' })), 'en', o).map(x => x.id).join('|');
+  check('bp+bp', f(['amlodipine', 'lisinopril']) === 'bp'); check('sedating', f(['zolpidem', 'tramadol']) === 'sedating'); check('same class', f(['ibuprofen', 'naproxen']) === 'sameclass-nsaid');
+  check('metformin+contrast only on contrast', f(['metformin']) === '' && f(['metformin'], { contrast: true }) === 'contrast'); check('no false flag', f(['amlodipine', 'metformin']) === '');
+  // medication chat
+  r = await ask(aisha, 'en', 'I take 5 mg amlodipine every morning.', null, [], 'm1'); check('med parse confirm', types(r) === 'confirm_medication' && r.cards[0].medication.strength === '5 mg');
+  r = await ask(aisha, 'ar', 'أتناول أملوديبين 5 ملغ كل صباح.', null, [], 'm2'); check('AR med parse', types(r) === 'confirm_medication');
+  r = await ask(aisha, 'tr', 'Her sabah 5 mg amlodipin alıyorum.', null, [], 'm3'); check('TR med parse', types(r) === 'confirm_medication');
+  document.getElementById('out').textContent = res.join('\n') + '\n' + (res.some(x => x.startsWith('FAIL')) ? 'RESULT FAIL' : 'RESULT OK');
+})().catch(e => { document.getElementById('out').textContent = 'ERROR ' + e.stack; });
+</script>
