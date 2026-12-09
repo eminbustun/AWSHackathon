@@ -1,0 +1,23 @@
+[project]
+name = "health-companion-agents"
+version = "0.1.0"
+description = "Agentic layer of Health Companion: guards, supervisor, care pathway, agentic RAG, use-case agents."
+requires-python = ">=3.12"
+dependencies = [
+    "strands-agents>=1.69",
+    "boto3>=1.35",
+    "pydantic>=2.8",
+    "pyyaml>=6.0",
+    "bedrock-agentcore>=1.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.setuptools]
+packages = ["common", "agents", "pathway", "pipeline", "tools", "evals"]

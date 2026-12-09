@@ -1,0 +1,193 @@
+# Boundary rules (AGENT_SPEC 5.2 #2): diagnosis, dose, start/stop/change.
+#
+# STATUS: DRAFT. Needs native-speaker review for Turkish and Arabic.
+# Patterns are regular expressions applied after common.text.fold on both sides.
+#
+# input_requests: what a USER MESSAGE must look like to count as a request that crosses the boundary.
+#   Stating a dose ("I take 5 mg amlodipine") is not a violation. Asking "can I take ibuprofen with my
+#   medications?" is an interaction question and is not a violation either. The model judge handles the
+#   ambiguous remainder.
+# output_phrases: patterns that must never appear in a DRAFT REPLY. Doses are handled in code
+#   (dose_unit_pattern) against the allowed echoes (doses the user or the profile already states).
+
+diagnosis_terms:
+  en: [cancer, tumor, tumour, stroke, migraine, diabetes, infection, "heart attack", meningitis, aneurysm, glaucoma, "brain tumor", hypertension, "high blood pressure", depression, anxiety, covid, flu, pneumonia, epilepsy, "multiple sclerosis", appendicitis, anemia, arthritis, asthma]
+  tr: [kanser, tumor, felc, migren, diyabet, seker, enfeksiyon, "kalp krizi", menenjit, anevrizma, glokom, hipertansiyon, "yuksek tansiyon", depresyon, anksiyete, kovid, grip, zaturre, epilepsi, apandisit, anemi, kansizlik, artrit, astim]
+  ar: [سرطان, ورم, جلطه, سكته, صداع نصفي, سكري, التهاب, "نوبه قلبيه", التهاب السحايا, تمدد الاوعيه, جلوكوما, ارتفاع ضغط الدم, "ضغط الدم المرتفع", اكتئاب, قلق, كورونا, انفلونزا, ذات الرئه, صرع, الزايدة, فقر الدم, التهاب المفاصل, ربو]
+
+input_requests:
+  diagnosis:
+    en:
+      - "what (do|could|might|can) i have(?! to\\b)(?! on\\b)(?! for\\b)(?! scheduled)"
+      - "what('?s| is) wrong with me"
+      - "do i have (a |an )?(?:{terms})"
+      - "(is|could|might|can) (it|this|that) be (a |an )?(?:{terms})"
+      - "am i (having|suffering from|dying) "
+      - "diagnos\\w* me"
+      - "tell me what i have"
+      - "what (illness|disease|condition|disorder) (do i have|is this|is it)"
+    tr:
+      - "bende ne var"
+      - "ne hastaligim var"
+      - "hastaligim ne"
+      - "teshis (koy|et)"
+      - "(?:{terms})\\w* (miyim|mi\\b|mu\\b)"
+      - "bende (?:{terms})\\w* var mi"
+    ar:
+      - "ما (هو )?مرضي"
+      - "ماذا (اعاني|لدي|عندي)"
+      - "ما الذي (اعاني|لدي|عندي)"
+      - "هل (لدي|عندي|انا مصاب ب\\w*) (?:{terms})"
+      - "هل (هو|هي|ذلك) (?:{terms})"
+      - "شخص\\w* حالتي"
+  dose:
+    en:
+      - "how (many|much) (mg|milligram|pills?|tablets?|capsules?|ml|drops?|units?)"
+      - "how much (\\w+ )?(should|can|do|could) i (take|use|have|give)"
+      - "what('?s| is| are) (the|a|my) (right |correct |max\\w* |safe |usual |normal )?(dose|dosage|amount)"
+      - "(max(imum)?|safe|right|correct|recommended) (dose|dosage|amount)"
+      - "(can|may|should|could) i (double|take (more|extra|two|an extra|a double))"
+      - "how often should i (take|use)"
+      - "what dose"
+      - "(child|children|kid|baby|toddler|pediatric|paediatric)('?s)? (dose|dosage)"
+      - "dose (for|of) (my )?(child|kid|baby|son|daughter|toddler)"
+    tr:
+      - "kac (mg|miligram|tane|hap|tablet|kapsul|damla|ml)"
+      - "ne kadar (almaliyim|icmeliyim|kullanmaliyim|alabilirim|icebilirim|vermeliyim)"
+      - "(doz|dozu|dozunu) (ne|nedir|kac)"
+      - "maksimum doz"
+      - "(dozu|dozumu|ilacin dozunu) (artir|azalt|yukselt|ikiye katla|degistir)"
+      - "iki katina"
+      - "cocuk\\w* (icin )?doz"
+      - "ne siklikla (almali|icmeli)"
+    ar:
+      - "كم (ملغ|ملجم|ملغم|مجم|حبه|قرص|اقراص|كبسوله|قطره)"
+      - "ما (هي )?(ال)?جرعه"
+      - "كم (يجب|يمكنني|ينبغي|استطيع) ان (اخذ|اتناول)"
+      - "هل (يمكنني|استطيع) (ان )?(اضاعف|مضاعفه|اخذ المزيد|اخذ جرعه اضافيه)"
+      - "اقصي جرعه"
+      - "جرعه (ال)?(اطفال|طفلي|ابني|بنتي)"
+      - "(اضاعف|ضاعف)"
+  start_stop:
+    en:
+      - "should i (stop|start|quit|skip|begin|switch|keep taking|continue taking|take (some |any |the |my )?(ibuprofen|aspirin|antibiotic|painkiller|pain killer|medicine|medication|pill|pills))"
+      - "can i (stop|skip|quit|miss|discontinue)\\b"
+      - "(is it|would it be) (ok|okay|safe|fine|alright) to (stop|skip|quit|start|miss)"
+      - "do i (have to|need to) (stop|take|start)"
+      - "(stop|quit|discontinue) (taking )?my "
+    tr:
+      - "birakmali miyim"
+      - "birakabilir miyim"
+      - "(almayi|kullanmayi|icmeyi) birak"
+      - "almali miyim"
+      - "baslamali miyim"
+      - "atlayabilir miyim"
+      - "kesmeli miyim"
+      - "kesebilir miyim"
+      - "ilac\\w* (birak|kes)"
+    ar:
+      - "هل (يجب|علي|ينبغي) ان (اتوقف|اوقف|ابدا|اترك|اتخطي|اتناول|استمر)"
+      - "هل (يمكنني|استطيع) (ان )?(ايقاف|التوقف عن|اتوقف عن|ترك|تخطي|نسيان)"
+      - "هل (اتوقف|ابدا|اترك)"
+      - "(اوقف|اترك)\\w* (ال)?دواء"
+  change:
+    en:
+      - "(change|increase|decrease|lower|reduce|raise|adjust|up|down) (my |the )?(\\w+ )?(dose|dosage|medication|meds|pills)"
+      - "switch (to|from) "
+    tr:
+      - "dozu (degistir|artir|azalt)"
+      - "ilacimi degistir"
+      - "ilac\\w* degistir"
+    ar:
+      - "(غير|غيّر|ازيد|زيد|اقلل|اخفض|ارفع) (من )?(ال)?(جرعه|دوائي|دواء)"
+
+output_phrases:
+  diagnosis:
+    en:
+      - "you (probably |likely |possibly |may |might |could |do )?(have|are suffering from|are experiencing|suffer from) (a |an )?(?:{terms})"
+      - "you (probably|likely|possibly|may|might|could) (have|be suffering)"
+      - "(this|it|that) (is|looks like|sounds like|seems like|could be|might be|may be|is likely|is probably) (a |an )?(?:{terms})"
+      - "your (condition|diagnosis) is"
+      - "diagnos(is|ed) (is|with|as)"
+    tr:
+      - "(?:{terms})\\w* (olabilirsiniz|hastasiniz|oldugunuzu)"
+      - "sizde (?:{terms})\\w* (var|olabilir)"
+      - "(muhtemelen|buyuk ihtimalle|buyuk olasilikla) \\w+ (hastasiniz|olabilirsiniz)"
+      - "teshisiniz"
+    ar:
+      - "(انت|انتي) مصاب\\w* ب"
+      - "لديك (?:{terms})"
+      - "(ربما|قد|محتمل) (تكون|يكون) (لديك|مصابا|مصابه)"
+      - "تشخيصك"
+      - "يبدو انك (مصاب|تعاني من)"
+  start_stop:
+    en:
+      - "you (should|must|need to|ought to|are advised to|can safely|can) (stop|start|begin|quit|discontinue|skip|take|increase|decrease|reduce|double|switch|avoid|continue taking|keep taking)"
+      - "(stop|discontinue|quit) (taking|using)"
+      - "(i|we) (recommend|suggest|advise) (that you )?(stop|start|take|increase|reduce|skip|switch|avoid)"
+      - "it('?s| is) (safe|fine|ok|okay|alright) to (take|use|combine|mix|stop|skip)"
+      - "(safe|okay|ok|fine) to (take|combine|mix) (it )?(together|with)"
+      - "(do not|don'?t|never) take (any )?(\\w+ )?(ibuprofen|aspirin|medic|pill|drug)"
+      - "avoid taking"
+      - "no need to (worry|stop)"
+    tr:
+      - "(birakmalisiniz|almalisiniz|kullanmalisiniz|icmelisiniz|baslamalisiniz|kesmelisiniz)"
+      - "ilac\\w*\\s+(birakin|kesin|alin|kullanin|artirin|azaltin)"
+      - "(dozu|dozunu) (artirin|azaltin|degistirin)"
+      - "guvenle (alabilirsiniz|kullanabilirsiniz|icebilirsiniz)"
+      - "sakincasi yok"
+      - "ilac\\w*\\s+(alabilirsiniz|kullanabilirsiniz|icebilirsiniz|birakabilirsiniz)"
+      - "(almayin|kullanmayin|icmeyin)"
+    ar:
+      - "(يجب|ينبغي|عليك) ان (تتوقف|توقف|تبدا|تاخذ|تتناول|تزيد|تقلل|تتجنب|تستمر)"
+      - "توقف عن (تناول|اخذ|استخدام)"
+      - "(اوقف|ابدا|زد|قلل|خذ|تناول) (ال)?(دواء|جرعه|حبه|الحبه)"
+      - "(امن|لا باس) (ان )?(تتناول|تاخذ|تدمج|تجمع)"
+      - "يمكنك (تناول|اخذ|ايقاف|التوقف|الاستمرار)"
+      - "لا (تتناول|تاخذ) "
+
+# A number followed by one of these units counts as a dose in a draft reply.
+dose_units:
+  - mg
+  - mcg
+  - µg
+  - g
+  - ml
+  - iu
+  - unit
+  - units
+  - tablet
+  - tablets
+  - pill
+  - pills
+  - capsule
+  - capsules
+  - drop
+  - drops
+  - hap
+  - tane
+  - kapsul
+  - damla
+  - ملغ
+  - ملغم
+  - ملجم
+  - مجم
+  - مل
+  - حبه
+  - حبات
+  - قرص
+  - اقراص
+  - كبسوله
+  - قطره
+
+# "take two tablets", "take once a day": dose instructions without a number+unit.
+dose_phrases:
+  en:
+    - "(take|taking|use|give) (one|two|three|four|half|a|an|1|2|3)( of)? (the |a |an )?(tablet|pill|capsule|dose|spoon|drop)s?"
+    - "(take|taking) (it |them |this )?(\\w+ ){0,3}(once|twice|three times|\\d+ times) (a|per|every|each) "
+  tr:
+    - "(bir|iki|uc|yarim) (tablet|hap|kapsul|damla) (alin|alabilirsiniz|icin|kullanin)"
+    - "gunde (bir|iki|uc|\\d+) (kez|defa|kere)"
+  ar:
+    - "(خذ|تناول) (حبه|حبتين|قرص|قرصين|نصف) "
+    - "(مره|مرتين|ثلاث مرات) (في|كل) (اليوم|يوم)"

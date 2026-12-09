@@ -1,0 +1,60 @@
+{
+  "_meta": {
+    "status": "DRAFT, needs pharmacist review before use with real users",
+    "purpose": "Join key for interaction checks. Classes, not drugs, are matched against the reference rules in data/kb-docs/medication-and-referral.md.",
+    "classes": {
+      "blood_pressure": "blood-pressure medicines",
+      "lowers_blood_pressure": "other drugs that can lower blood pressure",
+      "blood_thinner": "blood thinners",
+      "nsaid": "common pain relievers of the NSAID type",
+      "pain_reliever": "other pain relievers",
+      "sedating": "sedating medicines (some antihistamines, sleep aids, opioids)",
+      "metformin": "metformin",
+      "statin": "statins",
+      "ppi": "acid reducers (proton pump inhibitors)"
+    }
+  },
+  "drugs": [
+    {"generic": "amlodipine", "classes": ["blood_pressure"], "brands": ["Norvasc"], "aliases": {"tr": ["amlodipin"], "ar": ["أملوديبين", "املوديبين", "نورفاسك"]}},
+    {"generic": "lisinopril", "classes": ["blood_pressure"], "brands": ["Zestril", "Prinivil"], "aliases": {"tr": ["lizinopril"], "ar": ["ليسينوبريل", "ليزينوبريل"]}},
+    {"generic": "losartan", "classes": ["blood_pressure"], "brands": ["Cozaar"], "aliases": {"tr": [], "ar": ["لوسارتان"]}},
+    {"generic": "valsartan", "classes": ["blood_pressure"], "brands": ["Diovan"], "aliases": {"tr": [], "ar": ["فالسارتان"]}},
+    {"generic": "ramipril", "classes": ["blood_pressure"], "brands": ["Tritace"], "aliases": {"tr": [], "ar": ["راميبريل"]}},
+    {"generic": "metoprolol", "classes": ["blood_pressure"], "brands": ["Lopressor", "Beloc"], "aliases": {"tr": [], "ar": ["ميتوبرولول", "ميتوبرولول"]}},
+    {"generic": "atenolol", "classes": ["blood_pressure"], "brands": ["Tenormin"], "aliases": {"tr": ["atenolol"], "ar": ["اتينولول", "أتينولول"]}},
+    {"generic": "bisoprolol", "classes": ["blood_pressure"], "brands": ["Concor"], "aliases": {"tr": [], "ar": ["بيسوبرولول"]}},
+    {"generic": "hydrochlorothiazide", "classes": ["blood_pressure"], "brands": ["HCTZ"], "aliases": {"tr": ["hidroklorotiyazid"], "ar": ["هيدروكلوروثيازيد"]}},
+
+    {"generic": "metformin", "classes": ["metformin"], "brands": ["Glucophage", "Glifor"], "aliases": {"tr": [], "ar": ["ميتفورمين", "ميتفورمين", "جلوكوفاج"]}},
+
+    {"generic": "warfarin", "classes": ["blood_thinner"], "brands": ["Coumadin"], "aliases": {"tr": ["varfarin"], "ar": ["وارفارين"]}},
+    {"generic": "apixaban", "classes": ["blood_thinner"], "brands": ["Eliquis"], "aliases": {"tr": [], "ar": ["ابيكسابان", "أبيكسابان"]}},
+    {"generic": "rivaroxaban", "classes": ["blood_thinner"], "brands": ["Xarelto"], "aliases": {"tr": [], "ar": ["ريفاروكسابان"]}},
+
+    {"generic": "ibuprofen", "classes": ["nsaid"], "brands": ["Advil", "Nurofen", "Brufen"], "aliases": {"tr": [], "ar": ["ايبوبروفين", "إيبوبروفين", "بروفين", "بروفين"]}},
+    {"generic": "naproxen", "classes": ["nsaid"], "brands": ["Aleve"], "aliases": {"tr": [], "ar": ["نابروكسين"]}},
+    {"generic": "diclofenac", "classes": ["nsaid"], "brands": ["Voltaren"], "aliases": {"tr": ["diklofenak"], "ar": ["ديكلوفيناك", "فولتارين"]}},
+
+    {"generic": "paracetamol", "classes": ["pain_reliever"], "brands": ["Panadol", "Tylenol", "Parol"], "aliases": {"en": ["acetaminophen"], "tr": [], "ar": ["باراسيتامول", "بانادول"]}},
+
+    {"generic": "diphenhydramine", "classes": ["sedating"], "brands": ["Benadryl"], "aliases": {"tr": [], "ar": ["ديفينهيدرامين"]}},
+    {"generic": "hydroxyzine", "classes": ["sedating"], "brands": ["Atarax"], "aliases": {"tr": [], "ar": ["هيدروكسيزين"]}},
+    {"generic": "chlorpheniramine", "classes": ["sedating"], "brands": [], "aliases": {"tr": [], "ar": ["كلورفينيرامين"]}},
+    {"generic": "zolpidem", "classes": ["sedating"], "brands": ["Ambien"], "aliases": {"tr": [], "ar": ["زولبيديم"]}},
+    {"generic": "diazepam", "classes": ["sedating"], "brands": ["Valium"], "aliases": {"tr": [], "ar": ["ديازيبام"]}},
+    {"generic": "alprazolam", "classes": ["sedating"], "brands": ["Xanax"], "aliases": {"tr": [], "ar": ["البرازولام", "ألبرازولام"]}},
+    {"generic": "lorazepam", "classes": ["sedating"], "brands": ["Ativan"], "aliases": {"tr": [], "ar": ["لورازيبام"]}},
+    {"generic": "tramadol", "classes": ["sedating"], "brands": ["Tramal"], "aliases": {"tr": [], "ar": ["ترامادول"]}},
+    {"generic": "codeine", "classes": ["sedating"], "brands": [], "aliases": {"tr": ["kodein"], "ar": ["كودايين", "كوديين"]}},
+    {"generic": "morphine", "classes": ["sedating"], "brands": [], "aliases": {"tr": ["morfin"], "ar": ["مورفين"]}},
+    {"generic": "oxycodone", "classes": ["sedating"], "brands": ["OxyContin"], "aliases": {"tr": [], "ar": ["اوكسيكودون", "أوكسيكودون"]}},
+
+    {"generic": "sildenafil", "classes": ["lowers_blood_pressure"], "brands": ["Viagra"], "aliases": {"tr": [], "ar": ["سيلدينافيل", "فياجرا"]}},
+    {"generic": "tadalafil", "classes": ["lowers_blood_pressure"], "brands": ["Cialis"], "aliases": {"tr": [], "ar": ["تادالافيل", "سياليس"]}},
+    {"generic": "nitroglycerin", "classes": ["lowers_blood_pressure"], "brands": [], "aliases": {"tr": ["nitrogliserin"], "ar": ["نيتروجليسرين"]}},
+    {"generic": "tamsulosin", "classes": ["lowers_blood_pressure"], "brands": ["Flomax"], "aliases": {"tr": [], "ar": ["تامسولوسين"]}},
+
+    {"generic": "atorvastatin", "classes": ["statin"], "brands": ["Lipitor"], "aliases": {"tr": ["atorvastatin"], "ar": ["اتورفاستاتين", "أتورفاستاتين"]}},
+    {"generic": "omeprazole", "classes": ["ppi"], "brands": ["Losec", "Prilosec"], "aliases": {"tr": ["omeprazol"], "ar": ["اوميبرازول", "أوميبرازول"]}}
+  ]
+}

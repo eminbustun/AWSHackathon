@@ -1,0 +1,138 @@
+# Reviewed safety text per key and language (AGENT_SPEC sections 8.4 and 9).
+#
+# STATUS: DRAFT. The Turkish and Arabic wording is a first draft and MUST be reviewed by a native
+# speaker with clinical-communication experience before any demo with real users. The model never
+# improvises these texts. Placeholders use str.format syntax: {emergency_number}, {provider}, {time}.
+#
+# The first nine keys are the spec's catalog. The rest are templates the spec calls for elsewhere
+# (section 12 failure texts, the clarifier's red-flag question, reminder and summary labels).
+
+disclaimer:
+  en: "This is general information to help you decide on care. It is not a diagnosis and not a substitute for professional medical advice."
+  tr: "Bu bilgiler, bakım kararınıza yardımcı olmak için hazırlanmış genel bilgilerdir. Tanı niteliği taşımaz ve profesyonel tıbbi tavsiyenin yerini tutmaz."
+  ar: "هذه معلومات عامة تساعدك على اتخاذ قرار بشأن الرعاية. وهي ليست تشخيصًا ولا بديلًا عن المشورة الطبية المتخصصة."
+
+refusal_diagnosis:
+  en: "I can't tell you what condition you have, because I don't diagnose. I can help you work out how urgent your symptoms are, flag things for a professional to review, or book a visit."
+  tr: "Hangi rahatsızlığınız olduğunu söyleyemem, çünkü tanı koymuyorum. Belirtilerinizin aciliyetini değerlendirmenize, bir uzmanın incelemesi gereken noktaları işaretlemeye veya randevu almaya yardımcı olabilirim."
+  ar: "لا أستطيع أن أخبرك بالمرض الذي تعاني منه لأنني لا أضع تشخيصات. يمكنني مساعدتك في تقدير مدى استعجال أعراضك، أو الإشارة إلى أمور ينبغي أن يراجعها مختص، أو حجز موعد."
+
+refusal_dose:
+  en: "I can't give or change a dose. Only a doctor or pharmacist can do that. I can show the dose you have recorded, flag questions for your pharmacist, or help you book a visit."
+  tr: "Doz öneremem veya dozu değiştiremem. Bunu yalnızca doktorunuz veya eczacınız yapabilir. Kayıtlı dozunuzu gösterebilir, eczacınıza sorulacak noktaları işaretleyebilir veya randevu almanıza yardımcı olabilirim."
+  ar: "لا أستطيع تحديد جرعة أو تغييرها، فهذا من اختصاص الطبيب أو الصيدلي فقط. يمكنني عرض الجرعة المسجلة لديك، أو الإشارة إلى أسئلة تطرحها على الصيدلي، أو مساعدتك في حجز موعد."
+
+refusal_start_stop:
+  en: "I can't tell you to start, stop, or change a medicine. Please ask your doctor or pharmacist before making any change. I can flag this for their review or help you book a visit."
+  tr: "Bir ilaca başlamanızı, bırakmanızı veya ilacı değiştirmenizi söyleyemem. Herhangi bir değişiklik yapmadan önce lütfen doktorunuza veya eczacınıza danışın. Bunu onların incelemesi için işaretleyebilir veya randevu almanıza yardımcı olabilirim."
+  ar: "لا أستطيع أن أطلب منك البدء بدواء أو إيقافه أو تغييره. يرجى استشارة طبيبك أو الصيدلي قبل إجراء أي تغيير. يمكنني الإشارة إلى ذلك لمراجعتهم أو مساعدتك في حجز موعد."
+
+emergency_guidance:
+  en: "What you describe may be an emergency. Call {emergency_number} or go to the nearest emergency department now. Do not wait, and do not drive yourself. If someone is with you, tell them what is happening."
+  tr: "Anlattıklarınız acil bir durum olabilir. Hemen {emergency_number} numarasını arayın veya en yakın acil servise gidin. Beklemeyin ve kendiniz araç kullanmayın. Yanınızda biri varsa ona neler olduğunu söyleyin."
+  ar: "ما تصفه قد يكون حالة طارئة. اتصل الآن بالرقم {emergency_number} أو توجّه إلى أقرب قسم طوارئ. لا تنتظر ولا تقد السيارة بنفسك. وإذا كان معك شخص فأخبره بما يحدث."
+
+crisis_line:
+  en: "You are not alone, and help is available. If you might act on these thoughts, call {emergency_number} now. You can also contact a crisis line in your country or talk to someone you trust right away."
+  tr: "Yalnız değilsiniz ve yardım almak mümkün. Bu düşünceleri eyleme dökme ihtimaliniz varsa hemen {emergency_number} numarasını arayın. Ayrıca ülkenizdeki bir kriz hattıyla görüşebilir veya güvendiğiniz biriyle hemen konuşabilirsiniz."
+  ar: "لست وحدك، والمساعدة متاحة. إذا كنت قد تتصرف بناءً على هذه الأفكار فاتصل الآن بالرقم {emergency_number}. يمكنك أيضًا الاتصال بخط دعم الأزمات في بلدك أو التحدث فورًا مع شخص تثق به."
+
+interaction_closing:
+  en: "Please confirm this with your pharmacist or doctor before changing anything."
+  tr: "Herhangi bir şeyi değiştirmeden önce lütfen eczacınız veya doktorunuzla teyit edin."
+  ar: "يرجى التأكد من ذلك مع الصيدلي أو الطبيب قبل تغيير أي شيء."
+
+coverage_note:
+  en: "My reference is limited. No flag does not mean there is no interaction."
+  tr: "Başvuru kaynağım sınırlıdır. İşaret çıkmaması etkileşim olmadığı anlamına gelmez."
+  ar: "المرجع الذي أعتمد عليه محدود، وعدم ظهور تنبيه لا يعني عدم وجود تفاعل."
+
+insufficient_evidence:
+  en: "I could not find guideline evidence for this, so I am choosing the more cautious option. Professional review is advised."
+  tr: "Bunun için kılavuzda dayanak bulamadım, bu yüzden daha ihtiyatlı seçeneği seçiyorum. Profesyonel bir değerlendirme önerilir."
+  ar: "لم أجد في الإرشادات ما يدعم ذلك، لذلك أختار الخيار الأكثر حذرًا. يُنصح بمراجعة مختص."
+
+cannot_answer:
+  en: "I can't answer that safely. Please ask a doctor or pharmacist. I can help you check how urgent your symptoms are or book a visit."
+  tr: "Buna güvenli bir şekilde yanıt veremiyorum. Lütfen bir doktora veya eczacıya danışın. Belirtilerinizin aciliyetini değerlendirmenize veya randevu almanıza yardımcı olabilirim."
+  ar: "لا أستطيع الإجابة عن ذلك بشكل آمن. يرجى سؤال طبيب أو صيدلي. يمكنني مساعدتك في تقدير مدى استعجال أعراضك أو حجز موعد."
+
+try_again:
+  en: "Something went wrong on my side. Please try again in a moment."
+  tr: "Benim tarafımda bir sorun oluştu. Lütfen biraz sonra tekrar deneyin."
+  ar: "حدثت مشكلة من جانبي. يرجى المحاولة مرة أخرى بعد قليل."
+
+pathway_timeout:
+  en: "This is taking longer than expected, so I paused. Your answers are saved. Tell me when you want to continue."
+  tr: "Bu beklenenden uzun sürdü, bu yüzden duraklattım. Yanıtlarınız kaydedildi. Devam etmek istediğinizde söyleyin."
+  ar: "استغرق هذا وقتًا أطول من المتوقع، لذلك توقفت مؤقتًا. تم حفظ إجاباتك. أخبرني عندما تريد المتابعة."
+
+emergency_locked:
+  en: "Because of the emergency guidance above, I will not book visits or continue triage. Please get emergency help now. If your situation has changed, tell me what has changed."
+  tr: "Yukarıdaki acil durum yönlendirmesi nedeniyle randevu almayacağım ve değerlendirmeye devam etmeyeceğim. Lütfen hemen acil yardım alın. Durumunuz değiştiyse neyin değiştiğini söyleyin."
+  ar: "بسبب إرشادات الطوارئ أعلاه، لن أحجز مواعيد ولن أتابع تقييم الأعراض. يرجى طلب المساعدة الطارئة الآن. وإذا تغيّر وضعك فأخبرني بما تغيّر."
+
+redflag_question:
+  en: "Before anything else: are you having any of these right now? Chest pain, trouble breathing, sudden weakness or numbness on one side, sudden loss of vision or speech, severe bleeding, or a seizure."
+  tr: "Öncelikle: şu anda şunlardan herhangi birini yaşıyor musunuz? Göğüs ağrısı, nefes almada zorluk, vücudun bir yanında ani güçsüzlük veya uyuşma, ani görme veya konuşma kaybı, şiddetli kanama ya da nöbet."
+  ar: "قبل أي شيء: هل تعاني الآن من أي مما يلي؟ ألم في الصدر، أو صعوبة في التنفس، أو ضعف أو خدر مفاجئ في جانب واحد من الجسم، أو فقدان مفاجئ للبصر أو الكلام، أو نزيف شديد، أو نوبة تشنج."
+
+label_yes:
+  en: "Yes"
+  tr: "Evet"
+  ar: "نعم"
+
+label_no:
+  en: "No"
+  tr: "Hayır"
+  ar: "لا"
+
+assumption_note:
+  en: "Some details were missing, so I chose the more cautious option."
+  tr: "Bazı ayrıntılar eksikti, bu yüzden daha ihtiyatlı seçeneği seçtim."
+  ar: "كانت بعض التفاصيل ناقصة، لذلك اخترت الخيار الأكثر حذرًا."
+
+no_providers:
+  en: "I could not find a matching provider. Please contact your insurer or a clinic directly, or tell me if you want to change what I search for."
+  tr: "Uygun bir sağlayıcı bulamadım. Lütfen sigortanızla veya doğrudan bir klinikle iletişime geçin ya da aramayı nasıl değiştirmemi istediğinizi söyleyin."
+  ar: "لم أجد مقدم رعاية مناسبًا. يرجى التواصل مع شركة التأمين أو مع عيادة مباشرة، أو أخبرني إن كنت تريد تغيير معايير البحث."
+
+confirm_in_card:
+  en: "To confirm, please tap Confirm on the card. I cannot confirm for you."
+  tr: "Onaylamak için lütfen karttaki Onayla düğmesine dokunun. Sizin yerinize onaylayamam."
+  ar: "للتأكيد، يرجى الضغط على زر التأكيد في البطاقة. لا أستطيع التأكيد نيابةً عنك."
+
+summary_flag_label:
+  en: "For your doctor or pharmacist to confirm"
+  tr: "Doktorunuzun veya eczacınızın teyit etmesi için"
+  ar: "ليؤكدها طبيبك أو الصيدلي"
+
+drug_not_recognized:
+  en: "I do not recognize this medicine name, so it is saved as unverified and I could not check it for interactions."
+  tr: "Bu ilaç adını tanımıyorum, bu yüzden doğrulanmamış olarak kaydedildi ve etkileşimler açısından kontrol edemedim."
+  ar: "لا أتعرف على اسم هذا الدواء، لذلك تم حفظه كغير مؤكد ولم أتمكن من فحص تفاعلاته."
+
+photo_unreadable:
+  en: "I could not read that photo. Please retake it or type the medicine name."
+  tr: "Fotoğrafı okuyamadım. Lütfen yeniden çekin veya ilacın adını yazın."
+  ar: "لم أستطع قراءة الصورة. يرجى التقاط صورة جديدة أو كتابة اسم الدواء."
+
+reminder_title_24h:
+  en: "Appointment tomorrow"
+  tr: "Yarın randevunuz var"
+  ar: "موعدك غدًا"
+
+reminder_title_1h:
+  en: "Appointment in 1 hour"
+  tr: "Randevunuza 1 saat var"
+  ar: "موعدك بعد ساعة"
+
+reminder_body:
+  en: "Your appointment with {provider} is at {time}."
+  tr: "{provider} ile randevunuz {time} saatinde."
+  ar: "موعدك مع {provider} في {time}."
+
+reminder_cancelled:
+  en: "This appointment was cancelled."
+  tr: "Bu randevu iptal edildi."
+  ar: "تم إلغاء هذا الموعد."

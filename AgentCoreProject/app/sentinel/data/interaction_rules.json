@@ -1,0 +1,46 @@
+{
+  "_meta": {
+    "status": "DRAFT. Rule ids and class predicates transcribe the five examples in data/kb-docs/medication-and-referral.md (Interaction flags). Clinical reviewer to approve.",
+    "serious": "No rule in the reference is marked serious, so every rule here is severity=review. Set serious=true only for a rule the reference marks serious.",
+    "question_terms_for_context": "A rule with requires_context only fires when the user's question or note mentions one of the terms. Terms are folded (lowercase, diacritics removed)."
+  },
+  "rules": [
+    {
+      "rule_id": "bp_med_with_bp_lowering_drug",
+      "kind": "all_classes",
+      "classes": ["blood_pressure", "lowers_blood_pressure"],
+      "serious": false,
+      "kb_query": "blood-pressure medicines combined with certain other drugs can lower blood pressure too far"
+    },
+    {
+      "rule_id": "metformin_with_contrast_dye",
+      "kind": "all_classes",
+      "classes": ["metformin"],
+      "requires_context": ["contrast", "dye", "ct scan", "mri", "imaging", "x-ray with", "kontrast", "boyali", "tomografi", "بودره", "صبغه", "الصبغه", "تباين", "اشعه مقطعيه", "رنين"],
+      "serious": false,
+      "kb_query": "metformin with contrast dye used in imaging scans"
+    },
+    {
+      "rule_id": "multiple_sedating",
+      "kind": "min_count_in_class",
+      "class": "sedating",
+      "count": 2,
+      "serious": false,
+      "kb_query": "multiple sedating medications together increase drowsiness and fall risk"
+    },
+    {
+      "rule_id": "blood_thinner_with_nsaid",
+      "kind": "all_classes",
+      "classes": ["blood_thinner", "nsaid"],
+      "serious": false,
+      "kb_query": "blood thinners with common pain relievers such as ibuprofen raise bleeding risk"
+    },
+    {
+      "rule_id": "same_class_duplicate",
+      "kind": "same_class_pair",
+      "ignore_classes": ["lowers_blood_pressure", "sedating"],
+      "serious": false,
+      "kb_query": "two medicines from the same class taken together can lead to accidental double dosing"
+    }
+  ]
+}

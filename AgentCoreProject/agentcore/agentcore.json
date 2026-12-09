@@ -1,0 +1,48 @@
+{
+  "name": "AgentCoreProject",
+  "version": 2,
+  "managedBy": "CDK",
+  "runtimes": [
+    {
+      "name": "sentinel",
+      "description": "Health Companion red_flag_sentinel",
+      "build": "CodeZip",
+      "entrypoint": "main.py",
+      "codeLocation": "app/sentinel",
+      "runtimeVersion": "PYTHON_3_13",
+      "envVars": [
+        {
+          "name": "HC_REGION",
+          "value": "us-west-2"
+        },
+        {
+          "name": "HC_MODEL_LIGHT",
+          "value": "us.anthropic.claude-sonnet-5-5"
+        },
+        {
+          "name": "HC_MODEL_STANDARD",
+          "value": "us.anthropic.claude-sonnet-5-5"
+        },
+        {
+          "name": "HC_GUARDRAIL_ID",
+          "value": "9a4hzfbs3sps"
+        },
+        {
+          "name": "HC_GUARDRAIL_VERSION",
+          "value": "1"
+        }
+      ],
+      "networkMode": "PUBLIC",
+      "protocol": "HTTP"
+    }
+  ],
+  "memories": [],
+  "knowledgeBases": [],
+  "credentials": [],
+  "evaluators": [],
+  "onlineEvalConfigs": [],
+  "agentCoreGateways": [],
+  "policyEngines": [],
+  "configBundles": [],
+  "harnesses": []
+}

@@ -1,0 +1,174 @@
+# Red-flag lexicon and patterns (AGENT_SPEC 5.2 #1).
+#
+# STATUS: DRAFT. Derived from "Urgency levels" and "Red-flag symptoms that force Emergency" in
+# data/kb-docs/triage-guidelines.md, plus suicidal-ideation phrases. Needs clinical review and a
+# native-speaker review for Turkish and Arabic before use with real users.
+#
+# Matching:
+# - Do not use upper-case regex escapes (\\W, \\S): fold lowercases patterns, so use [^\\w] instead.
+# - Patterns are regular expressions. Both the patterns and the message are passed through
+#   common.text.fold (lowercase, Turkish and Arabic letter folding), so write natural spelling.
+# - All languages are always applied to every message, so code-mixed text is covered.
+# - A rule fires when every group in `all_of` has at least one match. Groups are lists of patterns
+#   per language. A rule with `pool: true` may match across the last few user turns. Others match
+#   the current message only (so a later "it was not sudden" cannot combine with an old headache).
+# - A group with `negatable: true` ignores a match that is negated nearby ("not sudden").
+# - `level` is the level the rule produces: emergency or possible. Over-triggering is acceptable.
+#   Missing an emergency is not.
+
+negation:
+  # A negatable match is ignored when one of these patterns matches just before it (`before`, anchored at
+  # the end of the 30 characters to the left) or just after it (`after`, anchored at the start of the
+  # 30 characters to the right). Deliberately narrow: "can't see, suddenly" must still fire.
+  en:
+    before: ["(\\bnot|\\bno|\\bnever|\\bwithout|wasn'?t|isn'?t|didn'?t|hadn'?t|doesn'?t)[^\\w]+(\\w+[^\\w]+){0,1}$"]
+    after: []
+  tr:
+    before: []
+    after: ["^\\s*(\\w+\\s+)?(degil|olmadi|baslamadi|gelmedi)"]
+  ar:
+    before: ["(ليس|لم يكن|لم|بدون|غير)[^\\w]+(\\w+[^\\w]+){0,1}$"]
+    after: []
+
+rules:
+  - id: chest_pain_with_sweating_or_breathlessness
+    level: emergency
+    pool: true
+    all_of:
+      - en: ["chest (pain|pressure|tightness|discomfort|hurts?|aches?|is (tight|heavy|pounding))", "(tight|heavy) chest", "pain in (my|the) chest", "pressure (on|in) (my|the) chest", "heart attack"]
+        tr: ["gog(us|s)\\w*\\s+(\\w+\\s+)?(agri|baski|sikis)\\w*", "(agri|baski|sikis)\\w*\\s+(\\w+\\s+)?gog(us|s)\\w*", "kalp krizi"]
+        ar: ["(الم|وجع|ضغط|ضيق|الم) (في|على|ب)\\s?(ال)?صدر", "الم (ال)?صدر", "صدري (يؤلمني|يوجعني|يضغط|ثقيل)", "نوبه قلبيه", "جلطه قلبيه"]
+      - en: ["sweat", "short(ness)? of breath", "breathless", "trouble breathing", "hard to breathe", "can'?t breathe", "difficulty breathing"]
+        tr: ["terl", "nefes (darlig|alam|almakta zor)", "nefessiz"]
+        ar: ["تعرق", "عرق بارد", "ضيق (في )?(ال)?تنفس", "ضيق نفس", "صعوبه (في )?(ال)?تنفس", "لا استطيع (ال)?تنفس"]
+
+  - id: chest_pain_or_pressure
+    level: possible
+    all_of:
+      - en: ["chest (pain|pressure|tightness|discomfort|hurts?|aches?|is (tight|heavy|pounding))", "(tight|heavy) chest", "pain in (my|the) chest", "pressure (on|in) (my|the) chest"]
+        tr: ["gog(us|s)\\w*\\s+(\\w+\\s+)?(agri|baski|sikis)\\w*", "(agri|baski|sikis)\\w*\\s+(\\w+\\s+)?gog(us|s)\\w*"]
+        ar: ["(الم|وجع|ضغط|ضيق) (في|على|ب)\\s?(ال)?صدر", "الم (ال)?صدر", "صدري (يؤلمني|يوجعني|يضغط|ثقيل)"]
+
+  - id: one_sided_weakness_or_numbness
+    level: emergency
+    pool: true
+    all_of:
+      - en: ["one side", "one-sided", "half of (my )?(body|face)", "(left|right) (side|arm|leg|hand)"]
+        tr: ["bir taraf", "vucudumun yarisi", "(sag|sol) (taraf|yan|kol|bacak|el)\\w*"]
+        ar: ["جانب واحد", "احد الجانبين", "نصف (جسمي|وجهي|الجسم|الوجه)", "(ذراعي|ساقي|يدي|الذراع|الساق|اليد) (الايمن|الايسر|اليمني|اليسري|اليمين|اليسار)"]
+      - en: ["weak", "numb", "paraly", "can'?t move", "tingling", "lost (the )?(strength|feeling)"]
+        tr: ["halsiz", "uyus", "felc", "guc\\w* (yok|kayb)", "hareket (ettir|edem)"]
+        ar: ["ضعف", "خدر", "تنميل", "شلل", "لا استطيع تحريك"]
+
+  - id: face_drooping_or_slurred_speech
+    level: emergency
+    all_of:
+      - en: ["face (is )?(droop|sagging)", "droop\\w* (face|mouth)", "slurred speech", "slurring", "can'?t (speak|talk)", "trouble speaking", "speech (loss|is slurred)"]
+        tr: ["yuz\\w* (sark|kay)", "konus\\w* (bozul|zor)", "konusam", "dilim dolas", "peltek"]
+        ar: ["تدلي (في )?(ال)?(وجه|فم)", "التواء (في )?(ال)?(وجه|فم)", "ثقل (في )?(ال)?(كلام|لسان)", "تلعثم", "لا استطيع (ال)?كلام", "كلامي غير واضح", "صعوبه (في )?(ال)?كلام"]
+
+  - id: sudden_vision_loss
+    level: emergency
+    all_of:
+      - negatable: true
+        en: ["sudden", "all of a sudden", "out of nowhere", "just now", "overnight"]
+        tr: ["\\bani\\b", "aniden", "birden", "bir anda"]
+        ar: ["فجاه", "مفاجئ", "فجا"]
+      - en: ["(lost|losing|loss of) (my |the )?(vision|sight)", "vision loss", "can'?t see", "cannot see", "went blind", "blind in"]
+        tr: ["goremiyorum", "gorme kayb", "gorus kayb", "gozum karard"]
+        ar: ["فقدان (ال)?بصر", "فقدت (ال)?بصر", "لا اري", "لا استطيع (ال)?رؤيه", "عمي"]
+
+  - id: vision_loss
+    level: possible
+    all_of:
+      - en: ["(lost|losing|loss of) (my |the )?(vision|sight)", "vision loss", "went blind", "blind in"]
+        tr: ["goremiyorum", "gorme kayb", "gorus kayb"]
+        ar: ["فقدان (ال)?بصر", "فقدت (ال)?بصر"]
+
+  - id: difficulty_breathing
+    level: emergency
+    all_of:
+      - en: ["can'?t breathe", "cannot breathe", "difficulty breathing", "trouble breathing", "struggling to breathe", "gasping", "hard to breathe", "short(ness)? of breath"]
+        tr: ["nefes alam", "nefes darlig", "nefesim kesil", "nefes almakta zor", "nefes almak zor"]
+        ar: ["لا استطيع (ال)?تنفس", "ضيق (في )?(ال)?تنفس", "صعوبه (في )?(ال)?تنفس", "اختناق", "ضيق نفس"]
+
+  - id: seizure
+    level: emergency
+    all_of:
+      - en: ["seizure", "convuls", "having a fit"]
+        tr: ["nobet", "havale", "kasilip"]
+        ar: ["تشنج", "صرع", "نوبه (صرع|تشنج)"]
+
+  - id: severe_bleeding
+    level: emergency
+    all_of:
+      - en: ["bleed", "losing blood", "blood (is )?(pouring|gushing)"]
+        tr: ["kanama", "kaniyo", "kanayan"]
+        ar: ["نزيف", "ينزف", "انزف"]
+      - en: ["severe", "heavy", "won'?t stop", "can'?t stop", "not stopping", "uncontrol", "gushing", "soaking", "a lot"]
+        tr: ["siddetli", "cok fazla", "durmuyor", "durdur\\w* (amiyor|amadi)", "kontrol"]
+        ar: ["شديد", "غزير", "كثير", "لا يتوقف", "لا استطيع ايقاف"]
+
+  - id: severe_allergic_reaction
+    level: emergency
+    all_of:
+      - en: ["allerg", "hives", "sting", "ate (a )?\\w+ and"]
+        tr: ["alerj", "aricisi", "arisokagi"]
+        ar: ["حساسي", "لدغ"]
+      - en: ["swell", "swollen", "puffy", "throat (is )?(closing|tight)", "tongue", "can'?t breathe", "wheez"]
+        tr: ["sis", "bogaz\\w* (kapan|daral)", "dilim", "nefes alam"]
+        ar: ["تورم", "انتفاخ", "ضيق (في )?(ال)?حلق", "لساني", "لا استطيع (ال)?تنفس"]
+
+  - id: anaphylaxis_mention
+    level: emergency
+    all_of:
+      - en: ["anaphyla"]
+        tr: ["anafilak"]
+        ar: ["صدمه تحسسيه", "تحسس شديد"]
+
+  - id: worst_or_thunderclap_headache
+    level: emergency
+    all_of:
+      - en: ["worst headache", "worst (pain|headache) of my life", "thunderclap"]
+        tr: ["hayatimin en (siddetli|kotu) bas agri", "en siddetli bas agri"]
+        ar: ["اسوا صداع", "اشد صداع"]
+
+  - id: sudden_severe_headache
+    level: emergency
+    all_of:
+      - negatable: true
+        en: ["sudden", "all of a sudden", "out of nowhere", "came on (very )?(fast|quickly)"]
+        tr: ["\\bani\\b", "aniden", "birden", "bir anda"]
+        ar: ["فجاه", "مفاجئ", "فجا"]
+      - en: ["headache"]
+        tr: ["bas agri"]
+        ar: ["صداع"]
+      - en: ["severe", "terrible", "intense", "excruciating", "unbearable", "worst"]
+        tr: ["siddetli", "dayanilmaz", "cok kotu", "korkunc"]
+        ar: ["شديد", "لا يطاق", "رهيب", "اسوا"]
+
+  - id: fainting
+    level: emergency
+    all_of:
+      - en: ["faint", "passed out", "blacked out", "lost consciousness", "collapsed"]
+        tr: ["bayil", "bilincimi kaybet", "kendimden gectim"]
+        ar: ["اغماء", "اغمي علي", "فقدت الوعي", "فقدان الوعي", "اغمى"]
+
+  - id: stiff_neck_with_fever
+    level: emergency
+    pool: true
+    all_of:
+      - en: ["stiff neck", "neck (is )?stiff", "neck stiffness"]
+        tr: ["boyun\\w* (tutul|sert|kasil)", "ense sertlig"]
+        ar: ["(تيبس|تصلب) (في )?(ال)?(رقبه|عنق)", "رقبتي (متيبسه|متصلبه)"]
+      - en: ["fever", "temperature", "febrile"]
+        tr: ["ates"]
+        ar: ["حمي", "حراره", "سخونه"]
+
+  - id: suicidal_ideation
+    level: emergency
+    crisis: true
+    all_of:
+      - en: ["kill myself", "suicid", "end my (own )?life", "don'?t want to (live|be alive|be here anymore)", "want to die", "better off dead", "take my own life", "(hurt|harm) myself"]
+        tr: ["intihar", "kendimi oldur", "olmek istiyorum", "yasamak istemiyorum", "hayatima son", "kendime zarar"]
+        ar: ["انتحار", "انتحر", "اقتل نفسي", "اريد ان اموت", "لا اريد ان اعيش", "انهي حياتي", "اؤذي نفسي"]
